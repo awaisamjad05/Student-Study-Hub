@@ -1,6 +1,6 @@
-# AetherStudy 🧠✨
+# AG-Tech Study 🧠✨
 
-AetherStudy is a premium, modern, and highly responsive web application designed for students to accelerate their learning. It allows users to enter any topic and instantly generates comprehensive study notes, interactive MCQ quizzes, and short answer evaluation sheets.
+AG-Tech Study is a premium, modern, and highly responsive web application designed for students to accelerate their learning. It allows users to enter any topic and instantly generates comprehensive study notes, interactive MCQ quizzes, and short answer evaluation sheets.
 
 ## 🚀 How to Run the App
 
