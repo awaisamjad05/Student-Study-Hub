@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AG-TECH Study | AI-Powered Smart Study Companion</title>
+  <meta name="description" content="Generate high-quality study notes, interactive MCQ quizzes, and short answer questions for any academic topic instantly.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon-wrapper">
+            <i data-lucide="sparkles" class="logo-icon"></i>
+          </div>
+          <span class="logo-text">AG-TECH<span>Study</span></span>
+        </div>
+      </div>
+      
+      <div class="sidebar-stats">
+        <div class="stat-card">
+          <span class="stat-value" id="stats-topics">0</span>
+          <span class="stat-label">Saved Topics</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stats-quizzes">0</span>
+          <span class="stat-label">Quizzes Taken</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Operations</div>
+        <button class="nav-btn active" id="btn-nav-home">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Study Dashboard</span>
+        </button>
+        
+        <div class="nav-section-title">Saved Library</div>
+        <div class="saved-topics-list" id="saved-topics-list">
+          <div class="empty-library">
+            <i data-lucide="bookmark" class="empty-icon"></i>
+            <p>No saved studies yet</p>
+          </div>
+        </div>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+          <span class="theme-text">Toggle Theme</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      
+      <!-- Top header bar -->
+      <header class="main-header">
+        <div class="header-breadcrumb">
+          <span class="breadcrumb-item active" id="breadcrumb-current">Dashboard</span>
+        </div>
+        <div class="user-badge">
+          <div class="avatar">S</div>
+          <span class="user-name">Student Account</span>
+        </div>
+      </header>
+
+      <!-- Content Views Wrapper -->
+      <div class="content-view-container">
+
+        <!-- 1. Home Dashboard View -->
+        <section class="content-view active" id="view-dashboard">
+          <div class="welcome-banner">
+            <div class="welcome-text">
+              <h1>Transform any topic into a <span class="gradient-text">masterclass</span>.</h1>
+              <p>Enter any subject below. Our system will instantly draft comprehensive study guides, interactive MCQ quizzes, and short answer evaluation sheets.</p>
+            </div>
+            <div class="banner-illustration">
+              <div class="glow-orb"></div>
+            </div>
+          </div>
+
+          <!-- Main Input Section -->
+          <div class="generator-search-container">
+            <form id="study-generator-form" class="search-form">
+              <div class="search-input-wrapper">
+                <i data-lucide="search" class="search-icon"></i>
+                <input 
+                  type="text" 
+                  id="topic-input" 
+                  placeholder="Enter a topic (e.g., Photosynthesis, Python Loops, French Revolution...)" 
+                  required 
+                  maxlength="80"
+                  autocomplete="off"
+                >
+                <button type="submit" class="submit-generate-btn">
+                  <span>Generate</span>
+                  <i data-lucide="zap"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Popular Topics Grid -->
+          <div class="suggestions-section">
+            <h2 class="section-title">Popular Academic Subjects</h2>
+            <div class="suggestions-grid">
+              
+              <div class="subject-card" data-topic="Photosynthesis">
+                <div class="card-icon bio"><i data-lucide="leaf"></i></div>
+                <div class="card-info">
+                  <h3>Photosynthesis</h3>
+                  <p>Biology • Carbon cycle, chloroplasts, and Calvin cycle</p>
+                </div>
+                <div class="card-arrow"><i data-lucide="arrow-right"></i></div>
+              </div>
+
+              <div class="subject-card" data-topic="Python Programming">
+                <div class="card-icon cs"><i data-lucide="code-2"></i></div>
+                <div class="card-info">
+                  <h3>Python Programming</h3>
+                  <p>Computer Science • Syntax, structures, and functions</p>
+                </div>
+                <div class="card-arrow"><i data-lucide="arrow-right"></i></div>
+              </div>
+
+              <div class="subject-card" data-topic="French Revolution">
+                <div class="card-icon history"><i data-lucide="landmark"></i></div>
+                <div class="card-info">
+                  <h3>French Revolution</h3>
+                  <p>History • Bastille, Estates-General, and Reign of Terror</p>
+                </div>
+                <div class="card-arrow"><i data-lucide="arrow-right"></i></div>
+              </div>
+
+              <div class="subject-card" data-topic="Quantum Mechanics">
+                <div class="card-icon physics"><i data-lucide="atom"></i></div>
+                <div class="card-info">
+                  <h3>Quantum Mechanics</h3>
+                  <p>Physics • Superposition, wave-particle duality, uncertainty</p>
+                </div>
+                <div class="card-arrow"><i data-lucide="arrow-right"></i></div>
+              </div>
+
+              <div class="subject-card" data-topic="Microeconomics">
+                <div class="card-icon econ"><i data-lucide="trending-up"></i></div>
+                <div class="card-info">
+                  <h3>Microeconomics</h3>
+                  <p>Economics • Supply/Demand, elasticity, and markets</p>
+                </div>
+                <div class="card-arrow"><i data-lucide="arrow-right"></i></div>
+              </div>
+
+              <div class="subject-card" data-topic="Plate Tectonics">
+                <div class="card-icon geo"><i data-lucide="globe"></i></div>
+                <div class="card-info">
+                  <h3>Plate Tectonics</h3>
+                  <p>Earth Science • Crust movements, faults, and volcanoes</p>
+                </div>
+                <div class="card-arrow"><i data-lucide="arrow-right"></i></div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Loading / AI Generation Simulator View -->
+        <section class="content-view" id="view-loading">
+          <div class="loading-panel">
+            <div class="generation-visual">
+              <div class="outer-ring"></div>
+              <div class="inner-pulse"></div>
+              <i data-lucide="brain-circuit" class="generator-active-icon"></i>
+            </div>
+            
+            <h2 class="loading-title">Synthesizing Course Material</h2>
+            <p class="loading-subtitle">Structuring the syllabus, creating questions, and editing notes for <strong id="generating-topic-display">Topic</strong>...</p>
+            
+            <div class="generation-progress-track">
+              <div class="progress-bar-fill" id="generation-progress-bar"></div>
+            </div>
+
+            <!-- Detailed Phase Indicators -->
+            <div class="generation-phases">
+              <div class="phase-step" id="phase-1">
+                <div class="step-bullet"><i data-lucide="check"></i></div>
+                <span>Analyzing and indexing core curriculum...</span>
+              </div>
+              <div class="phase-step" id="phase-2">
+                <div class="step-bullet"><i data-lucide="check"></i></div>
+                <span>Drafting structured summary notes...</span>
+              </div>
+              <div class="phase-step" id="phase-3">
+                <div class="step-bullet"><i data-lucide="check"></i></div>
+                <span>Formulating conceptual MCQ practice items...</span>
+              </div>
+              <div class="phase-step" id="phase-4">
+                <div class="step-bullet"><i data-lucide="check"></i></div>
+                <span>Structuring short answer evaluation questions...</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Results Dashboard View -->
+        <section class="content-view" id="view-results">
+          
+          <!-- Result Header -->
+          <div class="results-header-card">
+            <div class="header-title-area">
+              <div class="topic-indicator">Study Guide</div>
+              <h1 id="results-topic-title">Selected Topic Name</h1>
+            </div>
+            <div class="header-actions">
+              <button class="action-btn secondary-btn" id="btn-save-study">
+                <i data-lucide="bookmark" id="save-icon"></i>
+                <span id="save-text">Save to Library</span>
+              </button>
+              <button class="action-btn secondary-btn" id="btn-copy-all">
+                <i data-lucide="copy"></i>
+                <span>Copy All</span>
+              </button>
+              <button class="action-btn primary-btn" id="btn-export-pdf">
+                <i data-lucide="download"></i>
+                <span>Export PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab Selector -->
+          <div class="results-tabs-bar">
+            <button class="tab-button active" data-tab="tab-notes">
+              <i data-lucide="book-open"></i>
+              <span>Study Notes</span>
+            </button>
+            <button class="tab-button" data-tab="tab-mcq">
+              <i data-lucide="check-square"></i>
+              <span>Practice MCQs</span>
+            </button>
+            <button class="tab-button" data-tab="tab-short">
+              <i data-lucide="help-circle"></i>
+              <span>Short Q&A</span>
+            </button>
+          </div>
+
+          <!-- Tab Content Views -->
+          <div class="tab-content-container">
+
+            <!-- 3A. Study Notes Tab -->
+            <div class="tab-pane active" id="tab-notes">
+              <div class="notes-layout-grid">
+                <!-- Sidebar Table of Contents -->
+                <aside class="notes-toc">
+                  <h4 class="toc-title">Table of Contents</h4>
+                  <ul class="toc-list" id="notes-toc-list">
+                    <!-- Loaded dynamically -->
+                  </ul>
+                </aside>
+                <!-- Notes Content Body -->
+                <article class="notes-body" id="notes-markdown-body">
+                  <!-- Loaded dynamically -->
+                </article>
+              </div>
+            </div>
+
+            <!-- 3B. Practice MCQs Tab -->
+            <div class="tab-pane" id="tab-mcq">
+              <div class="quiz-container">
+                
+                <!-- Quiz Setup / Landing -->
+                <div class="quiz-intro-card" id="quiz-intro">
+                  <div class="quiz-badge"><i data-lucide="award"></i> MCQ Quiz</div>
+                  <h2>Test Your Comprehension</h2>
+                  <p>We've generated a set of multiple-choice questions based on the study guide. Take this quiz to reinforce your understanding and track your learning progress.</p>
+                  
+                  <div class="quiz-meta-info">
+                    <div class="meta-item">
+                      <i data-lucide="help-circle"></i>
+                      <span>5 Questions</span>
+                    </div>
+                    <div class="meta-item">
+                      <i data-lucide="clock"></i>
+                      <span>Self-paced</span>
+                    </div>
+                    <div class="meta-item">
+                      <i data-lucide="shield-check"></i>
+                      <span>Instant Feedback</span>
+                    </div>
+                  </div>
+                  
+                  <button class="start-quiz-btn" id="btn-start-quiz">
+                    <span>Start Practice Quiz</span>
+                    <i data-lucide="arrow-right"></i>
+                  </button>
+                </div>
+
+                <!-- Active Quiz Card -->
+                <div class="quiz-active-card hidden" id="quiz-active">
+                  <div class="quiz-active-header">
+                    <span class="quiz-progress-text">Question <strong id="current-question-idx">1</strong> of 5</span>
+                    <div class="quiz-progress-track-mini">
+                      <div class="quiz-progress-fill-mini" id="quiz-progress-fill" style="width: 20%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="quiz-question-wrapper">
+                    <h3 class="quiz-question-text" id="quiz-question-text">Question text goes here?</h3>
+                    <div class="quiz-options-grid" id="quiz-options-container">
+                      <!-- Options created dynamically -->
+                    </div>
+                  </div>
+
+                  <div class="quiz-feedback-box hidden" id="quiz-feedback">
+                    <div class="feedback-heading">
+                      <i data-lucide="info" id="feedback-icon"></i>
+                      <span id="feedback-title">Correct!</span>
+                    </div>
+                    <p id="feedback-explanation">This is why the selected answer is correct or incorrect.</p>
+                  </div>
+
+                  <div class="quiz-actions-footer">
+                    <button class="quiz-nav-btn secondary-btn" id="btn-quiz-prev" disabled>
+                      <i data-lucide="chevron-left"></i>
+                      <span>Previous</span>
+                    </button>
+                    <button class="quiz-nav-btn primary-btn" id="btn-quiz-next">
+                      <span>Next Question</span>
+                      <i data-lucide="chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Quiz Results / Score Summary -->
+                <div class="quiz-results-card hidden" id="quiz-results">
+                  <div class="results-score-circle">
+                    <svg viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="45" class="circle-bg"></circle>
+                      <circle cx="50" cy="50" r="45" class="circle-fill" id="score-radial-fill" style="stroke-dashoffset: 282.7;"></circle>
+                    </svg>
+                    <div class="score-text">
+                      <span class="score-number" id="quiz-score-percent">0%</span>
+                      <span class="score-ratio" id="quiz-score-ratio">0 / 5 Correct</span>
+                    </div>
+                  </div>
+                  
+                  <h2 id="quiz-performance-title">Nice try!</h2>
+                  <p id="quiz-performance-desc">Take some time to review the study notes and try the quiz again to master this material.</p>
+                  
+                  <div class="results-actions">
+                    <button class="action-btn secondary-btn" id="btn-retry-quiz">
+                      <i data-lucide="refresh-cw"></i>
+                      <span>Retry Quiz</span>
+                    </button>
+                    <button class="action-btn primary-btn" id="btn-review-notes-tab">
+                      <i data-lucide="book-open"></i>
+                      <span>Review Study Notes</span>
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 3C. Short Q&A Tab -->
+            <div class="tab-pane" id="tab-short">
+              <div class="short-qa-container">
+                <div class="qa-intro">
+                  <h2>Constructed Response Practice</h2>
+                  <p>Formulate your own answers to the questions below to test your recall. Click "Compare Answer" to check your work against the ideal model response.</p>
+                </div>
+                
+                <div class="qa-list" id="qa-items-container">
+                  <!-- Q&A generated dynamically -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "student-study-hub",
+  "version": "1.0.0",
+  "description": "AI-powered study guide, MCQ quiz, and short Q&A generator for students.",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve",
+    "dev": "serve"
+  },
+  "keywords": [
+    "education",
+    "study-notes",
+    "mcq",
+    "quiz-generator",
+    "revision"
+  ],
+  "author": "AetherStudy Dev Team",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
